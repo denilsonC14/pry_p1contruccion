@@ -1,0 +1,201 @@
+/* Estilos adicionales para modales con Soft UI */
+.modal-backdrop {
+    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.modal-container {
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+.modal-content {
+    animation: modalSlideIn 0.3s ease-out;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.5);
+    will-change: transform, opacity;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-header-icon {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.2);
+}
+
+.modal-button-cancel {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.modal-button-cancel:hover {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.modal-button-delete {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    box-shadow: 0 4px 14px 0 rgba(220, 38, 38, 0.39), 0 2px 4px 0 rgba(220, 38, 38, 0.1);
+}
+
+.modal-button-delete:hover {
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+    box-shadow: 0 20px 27px 0 rgba(220, 38, 38, 0.2), 0 2px 4px 0 rgba(220, 38, 38, 0.1);
+    transform: translateY(-1px);
+}
+
+.modal-button-restore {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    box-shadow: 0 4px 14px 0 rgba(34, 197, 94, 0.39), 0 2px 4px 0 rgba(34, 197, 94, 0.1);
+}
+
+.modal-button-restore:hover {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    box-shadow: 0 20px 27px 0 rgba(34, 197, 94, 0.2), 0 2px 4px 0 rgba(34, 197, 94, 0.1);
+    transform: translateY(-1px);
+}
+
+.modal-info-box {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border: 1px solid #fecaca;
+}
+
+.modal-success-box {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    border: 1px solid #86efac;
+}
+
+.modal-item-details {
+    background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+    border: 1px solid #fecaca;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Animaciones suaves para botones */
+.btn-soft-transition {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateZ(0);
+}
+
+.btn-soft-transition:hover {
+    transform: translateY(-1px);
+}
+
+.btn-soft-transition:active {
+    transform: translateY(0);
+    transition: all 0.1s ease;
+}
+
+/* Efecto ripple para botones */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    animation: ripple-animation 0.6s ease-out;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* Efectos de hover mejorados */
+.table-row-hover:hover {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    box-shadow: 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease-in-out;
+}
+
+/* Estilos especiales para productos eliminados */
+.table-row-deleted {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border-left: 4px solid #ef4444;
+}
+
+.table-row-deleted:hover {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.1), 0 2px 4px -1px rgba(239, 68, 68, 0.06);
+}
+
+/* Estilos para botones de acción en tabla */
+.action-buttons {
+    opacity: 0.7;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.table-row-hover:hover .action-buttons {
+    opacity: 1;
+}
+
+/* Pulso suave para elementos importantes */
+@keyframes soft-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.pulse-soft {
+    animation: soft-pulse 2s infinite;
+}
+
+/* Efectos de enfoque mejorados */
+.focus-soft:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 0 0 1px rgba(59, 130, 246, 0.2);
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+/* Estilos para campos con error mejorados */
+.border-red-500 {
+    border-color: #ef4444 !important;
+    animation: shake 0.3s ease-in-out;
+}
+
+.ring-red-200 {
+    --tw-ring-color: rgb(254 202 202 / 0.5) !important;
+    box-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+
+/* Estados de loading mejorados */
+.opacity-75 {
+    opacity: 0.75;
+}
+
+.cursor-not-allowed {
+    cursor: not-allowed;
+}
